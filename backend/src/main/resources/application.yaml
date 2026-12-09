@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: architecture-learning-lab
+  datasource:
+    url: ${ARCHLAB_DB_URL:jdbc:postgresql://localhost:5433/archlab}
+    username: ${ARCHLAB_DB_USER:archlab}
+    password: ${ARCHLAB_DB_PASSWORD:archlab}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        highlight_sql: true
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    contexts: dev
+
+server:
+  port: 8080
+
+logging:
+  level:
+    # Generated SQL statements
+    org.hibernate.SQL: DEBUG
+    # Bound parameter values for each SQL statement
+    org.hibernate.orm.jdbc.bind: TRACE
+    # Liquibase migration progress
+    liquibase: INFO
+    # HTTP request/response bodies (see RequestResponseLoggingFilter)
+    dev.archlab.common.web: DEBUG

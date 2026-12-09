@@ -1,0 +1,8 @@
+databaseChangeLog:
+  # LAB-001 — Student Discount Bug
+  - include:
+      file: changes/lab-001/001-create-lab-001-tables.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/lab-001/002-seed-lab-001-data.yaml
+      relativeToChangelogFile: true

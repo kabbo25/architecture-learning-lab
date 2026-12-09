@@ -1,0 +1,26 @@
+databaseChangeLog:
+  - changeSet:
+      id: lab-001-003-seed-users
+      author: architecture-learning-lab
+      context: dev
+      changes:
+        - insert:
+            tableName: lab001_user_profile
+            columns:
+              - column: { name: user_id, valueNumeric: 101 }
+              - column: { name: name, value: Rahim }
+              - column: { name: occupation, value: STUDENT }
+              - column: { name: student_id, value: ST-101 }
+
+  - changeSet:
+      id: lab-001-004-seed-courses
+      author: architecture-learning-lab
+      context: dev
+      changes:
+        - insert:
+            tableName: lab001_course
+            columns:
+              - column: { name: course_id, valueNumeric: 1 }
+              - column: { name: title, value: Software Architecture Fundamentals }
+              - column: { name: price, valueNumeric: 1000.00 }
+              - column: { name: currency, value: BDT }

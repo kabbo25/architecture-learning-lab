@@ -1,0 +1,22 @@
+name: architecture-learning-lab
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: archlab-postgres
+    environment:
+      POSTGRES_DB: archlab
+      POSTGRES_USER: archlab
+      POSTGRES_PASSWORD: archlab
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U archlab -d archlab"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:
