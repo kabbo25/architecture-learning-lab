@@ -7,7 +7,8 @@ export async function pay(provider: Provider, orderId: string, amount: string, c
     body: JSON.stringify({ orderId, amount, currency }),
   });
   if (!response.ok) {
-    throw new Error(`Payment request failed with ${response.status}`);
+    const problem = (await response.json().catch(() => null)) as { detail?: string } | null;
+    throw new Error(problem?.detail ?? `Payment request failed with ${response.status}`);
   }
   return response.json() as Promise<PaymentResult>;
 }
