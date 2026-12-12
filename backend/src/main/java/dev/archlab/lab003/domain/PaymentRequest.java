@@ -4,10 +4,17 @@ import java.math.BigDecimal;
 
 public class PaymentRequest {
     private final String orderId;
-    private final BigDecimal amount;
+    private BigDecimal amount;
 
-    public PaymentRequest(String orderId, BigDecimal amount) {
+    public PaymentRequest(String orderId) {
         this.orderId = orderId;
+    }
+
+    public void setAmount(BigDecimal amount) {
+        if (amount == null || amount.signum() <= 0) {
+            throw new IllegalArgumentException("Amount must be positive");
+        }
+
         this.amount = amount;
     }
 
