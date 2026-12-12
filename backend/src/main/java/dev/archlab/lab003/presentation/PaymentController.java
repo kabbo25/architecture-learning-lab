@@ -1,6 +1,7 @@
 package dev.archlab.lab003.presentation;
 
 import dev.archlab.lab003.application.PaymentProcessor;
+import dev.archlab.lab003.domain.Currency;
 import dev.archlab.lab003.domain.PaymentRequest;
 import dev.archlab.lab003.domain.PaymentResult;
 import jakarta.validation.Valid;
@@ -26,12 +27,13 @@ public class PaymentController {
         this.processor = processor;
     }
 
-    public record PaymentBody(@NotBlank String orderId, @NotNull BigDecimal amount) {
+    public record PaymentBody(@NotBlank String orderId, @NotNull BigDecimal amount,
+                              @NotNull Currency currency) {
     }
 
     @PostMapping("/{provider}")
     public PaymentResult pay(@PathVariable String provider, @Valid @RequestBody PaymentBody body) {
-        return processor.process(provider, PaymentRequest.create(body.orderId(), body.amount()))
+        return processor.process(provider, PaymentRequest.create(body.orderId(), body.amount(), body.currency()))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 }

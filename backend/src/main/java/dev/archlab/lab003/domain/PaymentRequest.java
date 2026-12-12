@@ -5,19 +5,32 @@ import java.math.BigDecimal;
 public class PaymentRequest {
     private final String orderId;
     private final BigDecimal amount;
+    private final Currency currency;
 
-    private PaymentRequest(String orderId, BigDecimal amount) {
-
-        if (amount == null || amount.signum() <= 0) {
-            throw new IllegalArgumentException("Amount must be positive");
-        }
-
+    private PaymentRequest(String orderId, BigDecimal amount, Currency currency) {
         this.orderId = orderId;
         this.amount = amount;
+        this.currency = currency;
     }
 
-    public static PaymentRequest create(String orderId, BigDecimal amount) {
-        return new PaymentRequest(orderId, amount);
+    public static PaymentRequest create(String orderId, BigDecimal amount, Currency currency) {
+        validate(amount, currency);
+
+        return new PaymentRequest(orderId, amount, currency);
+    }
+
+    private static void validate(BigDecimal amount, Currency currency) {
+        if (amount == null || currency == null) {
+            throw new IllegalArgumentException("Amount and currency are required");
+        }
+
+        BigDecimal minimum = switch (currency) {
+            case BDT -> BigDecimal.TEN;
+            case USD -> BigDecimal.valueOf(5);
+        };
+        if (amount.compareTo(minimum) < 0) {
+            throw new IllegalArgumentException("Minimum amount for " + currency + " is " + minimum);
+        }
     }
 
     public String getOrderId() {
@@ -26,5 +39,9 @@ public class PaymentRequest {
 
     public BigDecimal getAmount() {
         return amount;
+    }
+
+    public Currency getCurrency() {
+        return currency;
     }
 }

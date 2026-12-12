@@ -25,5 +25,5 @@ amount validation, so that no developer has to implement this rule separately?
 - Backend: `dev.archlab.lab003` — `domain/` (`PaymentRequest`, `PaymentResult`), `application/`
   (`PaymentProvider`, `PaymentProcessor`, one class per provider), `presentation/` (`PaymentController`)
 - No database tables
-- API: `POST /api/lab-003/payments/{bkash|stripe|paypal}` with `{"orderId":"ORDER-1","amount":500}`
+- API: `POST /api/lab-003/payments/{bkash|stripe|paypal}` with `{"orderId":"ORDER-1","amount":500,"currency":"BDT"}`
 - UI: `/labs/lab-003`
