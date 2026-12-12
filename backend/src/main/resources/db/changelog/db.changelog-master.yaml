@@ -6,3 +6,9 @@ databaseChangeLog:
   - include:
       file: changes/lab-001/002-seed-lab-001-data.yaml
       relativeToChangelogFile: true
+  - include:
+      file: changes/lab-001/003-create-student-index.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/lab-001/004-student-id-rule.yaml
+      relativeToChangelogFile: true

@@ -2,6 +2,7 @@ package dev.archlab.lab001.purchase;
 
 import dev.archlab.lab001.course.Course;
 import dev.archlab.lab001.course.CourseService;
+import dev.archlab.lab001.user.Occupation;
 import dev.archlab.lab001.user.UserProfile;
 import dev.archlab.lab001.user.UserProfileService;
 import org.springframework.stereotype.Service;
@@ -45,6 +46,6 @@ public class PriceCalculationService {
     }
 
     private boolean isStudent(UserProfile user) {
-        return user.getStudentId() != null && !user.getStudentId().isBlank();
+        return user.getOccupation() == Occupation.STUDENT;
     }
 }

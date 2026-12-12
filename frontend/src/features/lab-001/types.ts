@@ -10,7 +10,7 @@ export type UserProfile = {
 export type UserProfileForm = {
   name: string;
   occupation: Occupation;
-  studentId: string;
+  studentId?: string;
 };
 
 export type Course = {

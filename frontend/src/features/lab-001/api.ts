@@ -14,6 +14,20 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const lab001Api = {
+  listUsers: () => request<UserProfile[]>(`/users`),
+
+  signUp: (form: UserProfileForm) => request<UserProfile>(`/users`, { method: "POST", body: JSON.stringify(form) }),
+
+  bulkImport: async (file: File) => {
+    const body = new FormData();
+    body.append("file", file);
+    const response = await fetch(`${BASE}/users/bulk-import`, { method: "POST", body });
+    if (!response.ok) {
+      throw new Error(`POST /users/bulk-import failed with ${response.status}`);
+    }
+    return response.json() as Promise<{ imported: number }>;
+  },
+
   getProfile: (userId: number) => request<UserProfile>(`/users/${userId}`),
 
   updateProfile: (userId: number, form: UserProfileForm) =>

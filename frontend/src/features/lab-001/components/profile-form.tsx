@@ -36,7 +36,13 @@ export function ProfileForm({ userId, onSaved }: { userId: number; onSaved: () =
   }, [profile.data, form]);
 
   const save = useMutation({
-    mutationFn: (values: UserProfileForm) => lab001Api.updateProfile(userId, values),
+    mutationFn: (values: UserProfileForm) =>
+      lab001Api.updateProfile(userId, {
+        name: values.name,
+        occupation: values.occupation,
+        // Send the Student ID only when Student is chosen.
+        ...(values.occupation === "STUDENT" && { studentId: values.studentId }),
+      }),
     onSuccess: (saved) => {
       queryClient.setQueryData(["lab-001", "profile", userId], saved);
       onSaved();

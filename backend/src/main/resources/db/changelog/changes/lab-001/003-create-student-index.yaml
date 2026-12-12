@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: lab-001-005-create-student-index
+      author: architecture-learning-lab
+      changes:
+        - sql:
+            sql: >
+              CREATE INDEX idx_lab001_student
+              ON lab001_user_profile (occupation, student_id)
+              WHERE occupation = 'STUDENT' AND student_id IS NOT NULL
+      rollback:
+        - sql:
+            sql: DROP INDEX idx_lab001_student

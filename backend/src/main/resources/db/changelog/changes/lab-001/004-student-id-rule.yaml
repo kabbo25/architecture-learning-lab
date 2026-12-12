@@ -1,0 +1,29 @@
+databaseChangeLog:
+  - changeSet:
+      id: lab-001-006-drop-student-index
+      author: architecture-learning-lab
+      changes:
+        - dropIndex:
+            tableName: lab001_user_profile
+            indexName: idx_lab001_student
+      rollback:
+        - sql:
+            sql: >
+              CREATE INDEX idx_lab001_student
+              ON lab001_user_profile (occupation, student_id)
+              WHERE occupation = 'STUDENT' AND student_id IS NOT NULL
+
+  - changeSet:
+      id: lab-001-007-student-id-required-check
+      author: architecture-learning-lab
+      changes:
+        - sql:
+            sql: >
+              ALTER TABLE lab001_user_profile
+              ADD CONSTRAINT chk_student_id_required
+              CHECK (occupation <> 'STUDENT'
+              OR (student_id IS NOT NULL AND TRIM(student_id) <> ''))
+              NOT VALID
+      rollback:
+        - sql:
+            sql: ALTER TABLE lab001_user_profile DROP CONSTRAINT chk_student_id_required
