@@ -31,9 +31,7 @@ public class PaymentController {
 
     @PostMapping("/{provider}")
     public PaymentResult pay(@PathVariable String provider, @Valid @RequestBody PaymentBody body) {
-        var request = new PaymentRequest(body.orderId());
-        request.setAmount(body.amount());
-        return processor.process(provider, request)
+        return processor.process(provider, PaymentRequest.create(body.orderId(), body.amount()))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 }
