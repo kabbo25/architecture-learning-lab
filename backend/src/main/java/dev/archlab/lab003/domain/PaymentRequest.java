@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 public class PaymentRequest {
     private final String orderId;
-    private final BigDecimal amount;
+    private BigDecimal amount;
     private final Currency currency;
 
     private PaymentRequest(String orderId, BigDecimal amount, Currency currency) {
@@ -17,6 +17,11 @@ public class PaymentRequest {
         validate(amount, currency);
 
         return new PaymentRequest(orderId, amount, currency);
+    }
+
+    public void changeAmount(BigDecimal newAmount) {
+        validate(newAmount, this.currency);
+        this.amount = newAmount;
     }
 
     private static void validate(BigDecimal amount, Currency currency) {
