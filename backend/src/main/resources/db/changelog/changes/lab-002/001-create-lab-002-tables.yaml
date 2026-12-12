@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: lab-002-001-create-background-job
+      author: architecture-learning-lab
+      changes:
+        - createTable:
+            tableName: lab002_background_job
+            columns:
+              - column:
+                  name: job_id
+                  type: BIGINT
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: type
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false

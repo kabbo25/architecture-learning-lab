@@ -13,4 +13,10 @@ export const labs: Lab[] = [
     summary: "Former students continue receiving student discounts after changing their occupation.",
     href: "/labs/lab-001",
   },
+  {
+    id: "LAB-002",
+    title: "Background Job Processing",
+    summary: "Software Framework Design, Lesson 01: jobs from different developers are tracked in the database.",
+    href: "/labs/lab-002",
+  },
 ];

@@ -12,3 +12,11 @@ databaseChangeLog:
   - include:
       file: changes/lab-001/004-student-id-rule.yaml
       relativeToChangelogFile: true
+
+  # LAB-002 — Software Framework Design, Lesson 01: Background Job Processing
+  - include:
+      file: changes/lab-002/001-create-lab-002-tables.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/lab-002/002-seed-lab-002-data.yaml
+      relativeToChangelogFile: true

@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: lab-002-002-seed-jobs
+      author: architecture-learning-lab
+      context: dev
+      changes:
+        - insert:
+            tableName: lab002_background_job
+            columns:
+              - column: { name: job_id, valueNumeric: 101 }
+              - column: { name: type, value: EMAIL }
+              - column: { name: status, value: PENDING }
+        - insert:
+            tableName: lab002_background_job
+            columns:
+              - column: { name: job_id, valueNumeric: 102 }
+              - column: { name: type, value: INVOICE }
+              - column: { name: status, value: PENDING }
