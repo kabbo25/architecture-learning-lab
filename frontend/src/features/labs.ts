@@ -19,4 +19,10 @@ export const labs: Lab[] = [
     summary: "Software Framework Design, Lesson 01: jobs from different developers are tracked in the database.",
     href: "/labs/lab-002",
   },
+  {
+    id: "LAB-003",
+    title: "Payment Processing Framework",
+    summary: "Software Framework Design, Lesson 02: payment providers treat invalid amounts differently.",
+    href: "/labs/lab-003",
+  },
 ];
